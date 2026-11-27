@@ -216,7 +216,45 @@ footer img{width:180px;height:auto}
   .info dl{grid-template-columns:repeat(3,1fr);gap:32px}
 }
 @media (max-height:620px){.eight{font-size:280px}}
-@media (max-height:720px) and (max-width:899px){h1{font-size:32px;margin-bottom:8px}.when .addr,.cap .txt{display:none}.pic{height:30svh}}
+@media (max-height:720px) and (max-width:899px){h1{font-size:30px;margin-bottom:6px}.when .caps{line-height:1.8}.cap .txt{display:none}.pic{height:30svh}}
+
+/* celular: menos recorrido, letra legible, botones de 44 px y menos efectos que cuestan */
+.intro-line b{font-weight:inherit}
+@media (max-width:899px){
+  html{-webkit-tap-highlight-color:transparent}
+  .build{height:390vh}
+  .live .tour-run{height:calc((var(--n) - .4) * 105svh + 100svh)}
+  .manifesto{padding-block:88px}
+  .house{padding-block:88px}
+  .giant,.info{padding-block:88px}
+  .reserve{padding-block:96px}
+  .night-tag{padding-top:64px}
+  .caps,.lab,.when .caps,.btn{font-size:12px}
+  .caps,.lab{letter-spacing:.2em}
+  .manifesto .offer,.cap .offer{font-size:11px;letter-spacing:.13em}
+  .brief dt{font-size:11px}
+  .bar a{font-size:11.5px;letter-spacing:.09em}
+  .langs a{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:12.5px;padding:0}
+  .live .index{font-size:11.5px;gap:0}
+  .index button{min-height:44px;opacity:.6;letter-spacing:.16em}
+  .skip-intro{min-height:44px;padding:13px 12px}
+  .intro-line b{display:block}.intro-line i{display:none}
+  .frame{filter:none;opacity:calc(1 - var(--h) * .42)}
+  .hand-out{filter:none}
+  .live .tour-stage::before{display:none}
+  .live .cap>*,.live .stop.on .cap>*{filter:none}
+}
+
+/* celular acostado */
+@media (orientation:landscape) and (max-height:500px){
+  .stick .intro-line,.stick .cue,.cap .txt{display:none}
+  .hero-logo{top:62px;width:130px}
+  h1{font-size:28px;margin-bottom:6px}
+  .hero-text .addr{display:none}
+  .cap h3{font-size:52px;margin-bottom:6px}
+  .cap .lab{margin-bottom:4px}
+  .cap .lead{font-size:21px}
+}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

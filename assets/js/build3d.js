@@ -10,7 +10,8 @@ const outBack = (t) => { const c = 1.4; return 1 + (c + 1) * Math.pow(t - 1, 3) 
 
 const t0 = performance.now();
 const scrollP = () => { const r = section.getBoundingClientRect(), span = r.height - innerHeight; return span > 1 ? clamp(-r.top / span) : 0; };
-const progress = () => Math.max(clamp(scrollP() / 0.42), 0.34 * clamp((performance.now() - t0) / 2800));
+const auto = matchMedia("(max-width: 860px)").matches ? 0.45 : 0.34;
+const progress = () => Math.max(clamp(scrollP() / 0.42), auto * clamp((performance.now() - t0) / 2400));
 const setP = () => section.style.setProperty("--p", progress().toFixed(4));
 if (section) { addEventListener("scroll", setP, { passive: true }); addEventListener("resize", setP); setP(); }
 const fallback = () => { section.classList.add("no3d"); dispatchEvent(new Event("resize")); };
@@ -26,7 +27,7 @@ if (section && canvas && !reduced && hasGL) {
 function init(THREE, SVGLoader, svgText) {
   const mobile = matchMedia("(max-width: 860px)").matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.75 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.55;
@@ -83,7 +84,7 @@ function init(THREE, SVGLoader, svgText) {
       const ang = rnd() * Math.PI * 2;
       pivot.userData = {
         home, mesh, local: planes,
-        from: new THREE.Vector3(Math.cos(ang) * (900 + rnd() * 700), Math.sin(ang) * (500 + rnd() * 400), -(300 + rnd() * 1400)),
+        from: new THREE.Vector3(Math.cos(ang) * (900 + rnd() * 700) * (mobile ? 0.4 : 1), Math.sin(ang) * (500 + rnd() * 400) * (mobile ? 0.55 : 1), -(300 + rnd() * 1400)),
         rot: new THREE.Vector3((rnd() - 0.5) * 5, (rnd() - 0.5) * 6, (rnd() - 0.5) * 3),
         t0: 0.03 + (li * 3 + k) * 0.042 + rnd() * 0.02, drift: rnd() * 10,
       };
