@@ -257,3 +257,12 @@ footer{background:#3A241C;gap:34px}
   .story .row .pill{align-self:flex-start;min-width:240px}
 }
 @media (min-width:900px) and (max-height:720px){.hero-in{gap:30px}}
+
+/* carta escrita desde el panel */
+.light.menu-list{padding-top:24px}
+.menu-list h2,.menu-list ul{max-width:760px;margin-inline:auto}
+.menu-list h2{margin-top:36px;margin-bottom:14px;text-align:center}
+.menu-list li{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid rgba(14,11,10,.15)}
+.menu-list li strong{font:500 20px "Cormorant Garamond",serif}
+.menu-list li p{font-size:14px;opacity:.75}
+.menu-list li span{white-space:nowrap}
