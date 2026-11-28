@@ -4,12 +4,15 @@ root.classList.add("js");
 
 const film = document.querySelector(".hero video");
 if (film) {
-  const base = film.dataset.src + (matchMedia("(min-width: 900px)").matches ? "-ancha" : "-movil");
+  const wide = matchMedia("(min-width: 900px)").matches;
+  const net = navigator.connection || {};
+  const slow = net.saveData || /(^|-)(2g|3g)$/.test(net.effectiveType || "");
+  const base = film.dataset.src + (wide ? "-ancha" : "-movil");
   const v = film.dataset.v || "";
   film.poster = base + ".jpg" + v;
   if (!reduced) {
     film.muted = true;
-    film.src = base + ".mp4" + v;
+    film.src = (slow && !wide ? film.dataset.src + "-ligera" : base) + ".mp4" + v;
     const play = () => film.play().catch(() => {});
     new IntersectionObserver(([e]) => (e.isIntersecting ? play() : film.pause())).observe(film);
     addEventListener("touchstart", () => film.paused && play(), { once: true, passive: true }); // ahorro de energía en iPhone
