@@ -266,3 +266,14 @@ footer{background:#3A241C;gap:34px}
 .menu-list li strong{font:500 20px "Cormorant Garamond",serif}
 .menu-list li p{font-size:14px;opacity:.75}
 .menu-list li span{white-space:nowrap}
+
+/* guías y preguntas frecuentes */
+.guide-head h1{font-size:clamp(30px,5vw,56px);line-height:1.12}
+.guide-body{max-width:720px;margin:0 auto;padding:48px 24px 72px}
+.guide-body section+section{margin-top:34px}
+.guide-body h2{font-size:clamp(26px,3vw,36px);color:var(--arena);margin-bottom:10px}
+.guide-body p{margin-top:10px;font-size:17px}
+.guide-body ul{margin-top:6px}.guide-body li{padding:8px 0}
+.guide-cta{display:flex;flex-wrap:wrap;gap:12px;margin:38px 0 46px!important}
+.foot.guides{max-width:820px;font-size:13px;opacity:.75}
+.band.guide-head>.bg{filter:brightness(.3)}
