@@ -12,7 +12,10 @@ if (film) {
   film.poster = base + ".jpg" + v;
   if (!reduced) {
     film.muted = true;
-    film.src = (slow && !wide ? film.dataset.src + "-ligera" : base) + ".mp4" + v;
+    const hevc = film.canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"') === "probably";
+    const pick = slow && !wide ? film.dataset.src + "-ligera" : base + (hevc ? "-hevc" : "");
+    film.addEventListener("error", () => { if (film.src.includes("-hevc")) { film.src = base + ".mp4" + v; film.play().catch(() => {}); } });
+    film.src = pick + ".mp4" + v;
     const play = () => film.play().catch(() => {});
     new IntersectionObserver(([e]) => (e.isIntersecting ? play() : film.pause())).observe(film);
     addEventListener("touchstart", () => film.paused && play(), { once: true, passive: true }); // ahorro de energía en iPhone
