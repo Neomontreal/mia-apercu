@@ -72,3 +72,13 @@ h3{font-size:21px;line-height:1.2}
 .item p.avec{font-size:12px;margin-top:2px}
 button.open{flex:none;height:36px;margin:0;padding:0 13px;font-size:11px;letter-spacing:.08em}
 button.open.general{height:48px;margin-top:26px}
+/* opiniones públicas */
+.rank,.notes{list-style:none}
+.rank li,.notes li{padding:14px 0;border-bottom:1px solid var(--line)}
+.rank strong,.notes strong{font-weight:400;color:var(--gold);white-space:nowrap}
+.rank small{font-size:12px;opacity:.6}
+.bar{height:6px;margin:10px 0 6px;border-radius:9px;background:var(--line)}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--gold)}
+.notes .stars-of{margin-left:10px;color:var(--gold);font-size:13px;letter-spacing:.1em}
+.notes p{margin-top:4px;opacity:.85;overflow-wrap:anywhere}
+a.open.general{display:flex;align-items:center;justify-content:center;height:52px;margin-top:30px;border:1px solid var(--line);border-radius:99px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
