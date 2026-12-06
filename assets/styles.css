@@ -397,3 +397,4 @@ main .band.top{z-index:0}
 
 /* botón al menú de apertura en «La carte» */
 .light.first>.pill{display:flex;width:max-content;max-width:100%;text-align:center;margin:0 auto 36px;grid-column:1/-1;justify-self:center}
+.card{border-top:1px solid currentColor;padding-top:4px;margin-bottom:28px}
