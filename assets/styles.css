@@ -400,3 +400,7 @@ main .band.top{z-index:0}
 .card{border-top:1px solid currentColor;padding-top:4px;margin-bottom:28px}
 .hero-in>.lieu{margin-top:-8px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--arena);opacity:.85;text-align:center;line-height:1.7}
 .hero-in>.lieu span{display:block}.hero-in>.lieu span+span{font-size:10px;letter-spacing:.22em;opacity:.75;margin-top:2px}
+.hero-in>.kicker{display:inline-flex;align-items:center;gap:12px;font:400 11px "Jost",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--arena);opacity:.9}
+.hero-in>.kicker::before,.hero-in>.kicker::after{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
+.hero .doors{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+.hero .doors .pill{min-width:136px!important;padding:10px 22px!important}
