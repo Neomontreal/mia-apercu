@@ -398,3 +398,5 @@ main .band.top{z-index:0}
 /* botón al menú de apertura en «La carte» */
 .light.first>.pill{display:flex;width:max-content;max-width:100%;text-align:center;margin:0 auto 36px;grid-column:1/-1;justify-self:center}
 .card{border-top:1px solid currentColor;padding-top:4px;margin-bottom:28px}
+.hero-in>.lieu{margin-top:-8px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--arena);opacity:.85;text-align:center;line-height:1.7}
+.hero-in>.lieu span{display:block}.hero-in>.lieu span+span{font-size:10px;letter-spacing:.22em;opacity:.75;margin-top:2px}
