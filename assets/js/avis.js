@@ -1,3 +1,23 @@
+// pestañas Boissons / Nourriture: cambian sin mover la página
+document.documentElement.classList.add('js');
+{
+  const tabs = [...document.querySelectorAll('.tabs a')];
+  const grupos = [...document.querySelectorAll('.grupo')];
+  const show = (id, mover) => {
+    if (!grupos.some((g) => g.id === id)) id = grupos[0] && grupos[0].id;
+    grupos.forEach((g) => g.classList.toggle('on', g.id === id));
+    tabs.forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + id));
+    const bar = document.querySelector('.tabs');
+    if (mover && bar && bar.parentElement.getBoundingClientRect().top < 0) window.scrollTo({ top: window.scrollY + bar.parentElement.getBoundingClientRect().top });
+  };
+  tabs.forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    history.replaceState(null, '', '#' + id);
+    show(id, true);
+  }));
+  if (grupos.length) { show(location.hash.slice(1)); if (location.hash) window.scrollTo(0, 0); }
+}
 const body = document.body;
 const form = document.getElementById('avis');
 const msg = JSON.parse(body.dataset.msg);
