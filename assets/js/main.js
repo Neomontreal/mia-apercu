@@ -33,3 +33,17 @@ addEventListener("keydown", (e) => e.key === "Escape" && (menu.open = false));
 
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+// Eventos pasados: desaparecen solos a las 6:00 del día siguiente (hora de Montreal). Cada tarjeta lleva data-hasta="AAAA-MM-DD".
+const tonight = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(Date.now() - 6 * 36e5);
+document.querySelectorAll("[data-hasta]").forEach((el) => el.dataset.hasta < tonight && el.remove());
+const weekend = document.querySelector("#a-venir .finde");
+if (weekend && weekend.children.length === 1) Object.assign(weekend.style, { gridTemplateColumns: "1fr", maxWidth: "230px" });
+if (weekend && !weekend.children.length) document.querySelectorAll("#a-venir .caps").forEach((el) => el.remove()), weekend.remove();
+// quien abra la página de un evento que ya pasó llega a la lista de eventos
+if (location.pathname.includes("evenement-")) {
+  for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
+    const e = JSON.parse(s.textContent);
+    if (e["@type"] === "Event" && e.startDate.slice(0, 10) < tonight) location.replace("evenements.html");
+  }
+}
