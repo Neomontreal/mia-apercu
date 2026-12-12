@@ -422,3 +422,30 @@ main .band.top{z-index:0}
   .band.top.res-plain>div,.band.top.res-plain:has(.exp)>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:960px;align-items:stretch;flex-direction:initial}
   .band.top.res-plain{padding-top:170px}
 }
+
+/* 12-12: foto de baile, evento apaisado en computadora y mapa propio */
+.band.event>.bg{filter:brightness(.9) saturate(1.1);object-position:center 40%}
+.map .mapa{display:block;width:100%;max-width:1360px;height:380px;overflow:hidden;border-radius:18px;border:1px solid rgba(198,164,107,.45);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 60px rgba(232,62,135,.18)}
+.map .mapa img,.map .mapa svg{display:block;width:100%;height:100%;object-fit:cover}
+.map .osm{margin:-12px 0 0;font-size:10px;letter-spacing:.08em;opacity:.55}
+.map .osm a{color:inherit}
+.mapa svg{transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.mapa:hover svg{transform:scale(1.04)}
+.mapa .vm-st{stroke-dasharray:1;stroke-dashoffset:1}
+.mapa.vu .vm-st{animation:vm-draw 1.6s cubic-bezier(.45,0,.25,1) forwards}
+.mapa .vm-lbl,.mapa .vm-metro,.mapa .vm-pin,.mapa .vm-ring{opacity:0}
+.mapa.vu .vm-lbl,.mapa.vu .vm-metro{animation:vm-in .9s ease-in-out 1.5s forwards}
+.mapa .vm-pin{transform-box:fill-box;transform-origin:50% 100%}
+.mapa.vu .vm-pin{animation:vm-drop 1s cubic-bezier(.34,1.4,.5,1) 1.4s forwards,vm-float 3s ease-in-out 2.6s infinite}
+.mapa .vm-ring{transform-box:fill-box;transform-origin:center}
+.mapa.vu .vm-ring{animation:vm-pulse 2.8s ease-out 2.2s infinite}
+.mapa.vu .vm-ring2{animation-delay:3.6s}
+@keyframes vm-draw{to{stroke-dashoffset:0}}
+@keyframes vm-in{to{opacity:1}}
+@keyframes vm-drop{from{opacity:0;translate:0 -90px}to{opacity:1;translate:0 0}}
+@keyframes vm-float{0%,100%{opacity:1;translate:0 0}50%{opacity:1;translate:0 -8px}}
+@keyframes vm-pulse{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(3.6)}}
+@media (min-width:900px){.map .mapa{height:520px}
+  #a-venir .finde:has(>:only-child){max-width:880px!important}
+  #a-venir .finde:has(>:only-child) img{aspect-ratio:16/10;object-fit:cover;border-radius:18px}}
+@media (prefers-reduced-motion:reduce){.mapa .vm-st{stroke-dashoffset:0;animation:none!important}.mapa .vm-lbl,.mapa .vm-metro,.mapa .vm-pin{opacity:1;animation:none!important}}

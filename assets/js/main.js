@@ -38,7 +38,7 @@ document.querySelectorAll(".rv").forEach((el) => io.observe(el));
 const tonight = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(Date.now() - 6 * 36e5);
 document.querySelectorAll("[data-hasta]").forEach((el) => el.dataset.hasta < tonight && el.remove());
 const weekend = document.querySelector("#a-venir .finde");
-if (weekend && weekend.children.length === 1) Object.assign(weekend.style, { gridTemplateColumns: "1fr", maxWidth: "230px" });
+if (weekend && weekend.children.length === 1) Object.assign(weekend.style, { gridTemplateColumns: "1fr", maxWidth: innerWidth >= 900 ? "880px" : "230px" });
 if (weekend && !weekend.children.length) document.querySelectorAll("#a-venir .caps").forEach((el) => el.remove()), weekend.remove();
 // quien abra la página de un evento que ya pasó llega a la lista de eventos
 if (location.pathname.includes("evenement-")) {
@@ -46,4 +46,14 @@ if (location.pathname.includes("evenement-")) {
     const e = JSON.parse(s.textContent);
     if (e["@type"] === "Event" && e.startDate.slice(0, 10) < tonight) location.replace("evenements.html");
   }
+}
+
+// Mapa del barrio: se inserta el SVG para animarlo cuando entra en pantalla.
+const mapa = document.querySelector(".mapa");
+if (mapa) {
+  const img = mapa.querySelector("img");
+  fetch(img.src).then((r) => (r.ok ? r.text() : Promise.reject())).then((svg) => {
+    mapa.innerHTML = svg;
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { mapa.classList.add("vu"); o.disconnect(); } }, { threshold: 0.25 }).observe(mapa);
+  }).catch(() => {}); // si falla, queda la imagen
 }
