@@ -449,3 +449,11 @@ main .band.top{z-index:0}
   #a-venir .finde:has(>:only-child){max-width:880px!important}
   #a-venir .finde:has(>:only-child) img{aspect-ratio:16/10;object-fit:cover;border-radius:18px}}
 @media (prefers-reduced-motion:reduce){.mapa .vm-st{stroke-dashoffset:0;animation:none!important}.mapa .vm-lbl,.mapa .vm-metro,.mapa .vm-pin{opacity:1;animation:none!important}}
+/* páginas de evento: el día en grande, arriba de todo; el flyer justo debajo */
+.evday{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin:0 auto 22px;padding:16px 34px 18px;border:1px solid var(--arena);border-radius:18px;background:rgba(198,164,107,.08);opacity:1!important}
+.evday span{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--arena)}
+.evday strong{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(40px,9vw,64px);line-height:1;color:var(--arena)}
+.pagehead:has(.evday){padding-bottom:26px}
+.pagehead:has(.evday) h1{font-size:clamp(36px,6vw,64px);margin-bottom:12px}
+.evdesc{max-width:520px;margin:26px auto 0;text-align:center;line-height:1.6;opacity:.82}
+@media (min-width:900px){.pagehead:has(.evday){padding-top:170px}}
