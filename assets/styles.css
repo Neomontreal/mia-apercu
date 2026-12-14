@@ -461,3 +461,23 @@ main .band.top{z-index:0}
 .evmore[open] summary{margin-bottom:14px}
 .evmore p{line-height:1.6;opacity:.82;margin-top:8px}
 .evnote2{color:var(--skin)}
+
+/* eventos: botón visible en las tarjetas y página de cada noche */
+.pill.more{gap:6px;width:100%;min-width:0;min-height:36px;margin-top:10px;padding:6px 10px;font-size:10px;letter-spacing:.14em}
+.more i{font-style:normal;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.more:hover i{transform:translateX(5px)}
+.fcard{display:flex;flex-direction:column;text-align:center}
+.fcard>.pill.more{margin-top:auto}
+.finde img{display:block;width:100%;height:auto;border-radius:14px}
+.finde a p:last-of-type{margin-bottom:10px!important}
+.evlink{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit}
+.evlist{gap:48px;max-width:340px;margin-left:auto;margin-right:auto}
+.evcard{align-items:stretch;text-align:center;gap:12px}
+.evcard .evpic{aspect-ratio:3/4}
+.evcard strong{font-size:28px}
+.evcard .pill.more{margin-top:auto}
+@media(min-width:900px){.evlist{grid-template-columns:repeat(3,1fr);max-width:1040px;gap:32px}}
+.evmore dl{margin:22px 0;border-top:1px solid var(--line);text-align:left}
+.evmore dl div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.evmore dt{color:var(--arena);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding-top:3px}
+.evmore dd{margin:0;line-height:1.5}
