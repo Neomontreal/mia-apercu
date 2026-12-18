@@ -481,3 +481,13 @@ main .band.top{z-index:0}
 .evmore dl div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .evmore dt{color:var(--arena);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding-top:3px}
 .evmore dd{margin:0;line-height:1.5}
+
+/* próximas noches: 2 a la vista, el resto con degradado y «Ver más» */
+#a-venir .finde>.fcard:last-child:nth-child(odd):not(:only-child),#a-venir .finde.mas>.fcard:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 8px);margin-inline:auto}
+#a-venir .finde{margin-bottom:0!important}
+#a-venir .finde.mas{margin-top:28px!important;max-height:170px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 20%,transparent 96%);mask-image:linear-gradient(#000 20%,transparent 96%);transition:max-height .7s cubic-bezier(.4,0,.2,1)}
+#a-venir .finde.mas.open{-webkit-mask-image:none;mask-image:none;margin-bottom:0!important}
+.vermas{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:6px auto 30px;padding:10px 22px;background:none;border:0;border-bottom:1px solid var(--arena);color:var(--arena);font:500 12px "Jost",sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.vermas i{width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.vermas[aria-expanded="true"] i{transform:translateY(2px) rotate(225deg)}
+@media (prefers-reduced-motion:reduce){#a-venir .finde.mas{transition:none}}

@@ -39,6 +39,22 @@ const tonight = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", 
 document.querySelectorAll("[data-hasta]").forEach((el) => el.dataset.hasta < tonight && el.remove());
 const weekend = document.querySelector("#a-venir .finde");
 if (weekend && weekend.children.length === 1) Object.assign(weekend.style, { gridTemplateColumns: "1fr", maxWidth: innerWidth >= 900 ? "880px" : "230px" });
+// más de 2 noches: las 2 próximas a la vista; el resto asomando con degradado y «Ver más»
+if (weekend && weekend.children.length > 2) {
+  const lang = document.documentElement.lang.slice(0, 2), t = { es: ["Ver más", "Ver menos"], en: ["See more", "See less"] }[lang] || ["Voir plus", "Voir moins"];
+  const rest = document.createElement("div"), btn = document.createElement("button");
+  rest.className = "finde mas"; rest.id = "mas-noches"; rest.inert = true; rest.setAttribute("aria-hidden", "true");
+  rest.append(...[...weekend.children].slice(2));
+  btn.type = "button"; btn.className = "vermas"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "mas-noches");
+  btn.innerHTML = `<span>${t[0]}</span><i aria-hidden="true"></i>`;
+  weekend.after(rest, btn);
+  btn.addEventListener("click", () => {
+    const open = rest.classList.toggle("open");
+    rest.inert = !open; rest.setAttribute("aria-hidden", String(!open));
+    rest.style.maxHeight = open ? rest.scrollHeight + "px" : "";
+    btn.setAttribute("aria-expanded", String(open)); btn.firstChild.textContent = t[+open];
+  });
+}
 if (weekend && !weekend.children.length) document.querySelectorAll("#a-venir .caps").forEach((el) => el.remove()), weekend.remove();
 // quien abra la página de un evento que ya pasó llega a la lista de eventos
 if (location.pathname.includes("evenement-")) {
