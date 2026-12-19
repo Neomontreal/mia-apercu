@@ -492,3 +492,5 @@ main .band.top{z-index:0}
 .vermas i{width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .35s cubic-bezier(.4,0,.2,1)}
 .vermas[aria-expanded="true"] i{transform:translateY(2px) rotate(225deg)}
 @media (prefers-reduced-motion:reduce){#a-venir .finde.mas{transition:none}}
+#a-venir .finde.mas{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px;max-width:460px;margin-inline:auto;margin-bottom:30px!important}
+#a-venir .finde.mas:not(.open){margin-bottom:0!important}
