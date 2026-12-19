@@ -2,9 +2,9 @@
 const PIXEL_ID = '1199290082629642'; // píxel «MIA Web miamtl.com» (Events Manager, cuenta MIA Montreal); vacío = no hay aviso ni píxel
 
 const T = {
-  fr: { txt: 'Avec votre accord, Mía utilise des témoins de Meta pour mesurer l’effet de ses publicités. Aucun renseignement de votre réservation n’est transmis.', yes: 'Accepter', no: 'Refuser', more: 'Politique de confidentialité', set: 'Témoins', url: '/confidentialite.html' },
-  es: { txt: 'Si aceptas, Mía usa cookies de Meta para medir sus anuncios. No se envía ningún dato de tu reserva.', yes: 'Aceptar', no: 'Rechazar', more: 'Política de privacidad', set: 'Cookies', url: '/es/confidentialite.html' },
-  en: { txt: 'With your consent, Mía uses Meta cookies to measure its ads. No information from your reservation is sent.', yes: 'Accept', no: 'Decline', more: 'Privacy policy', set: 'Cookies', url: '/en/confidentialite.html' },
+  fr: { txt: 'Avec votre accord, MIA utilise des témoins de Meta pour mesurer l’effet de ses publicités. Aucun renseignement de votre réservation n’est transmis.', yes: 'Accepter', no: 'Refuser', more: 'Politique de confidentialité', set: 'Témoins', url: '/confidentialite.html' },
+  es: { txt: 'Si aceptas, MIA usa cookies de Meta para medir sus anuncios. No se envía ningún dato de tu reserva.', yes: 'Aceptar', no: 'Rechazar', more: 'Política de privacidad', set: 'Cookies', url: '/es/confidentialite.html' },
+  en: { txt: 'With your consent, MIA uses Meta cookies to measure its ads. No information from your reservation is sent.', yes: 'Accept', no: 'Decline', more: 'Privacy policy', set: 'Cookies', url: '/en/confidentialite.html' },
 };
 const t = T[document.documentElement.lang.slice(0, 2)] || T.fr;
 const preview = new URLSearchParams(location.search).has('aviso'); // para revisarlo antes de tener el píxel
