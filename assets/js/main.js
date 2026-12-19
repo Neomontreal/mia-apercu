@@ -73,3 +73,10 @@ if (mapa) {
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { mapa.classList.add("vu"); o.disconnect(); } }, { threshold: 0.25 }).observe(mapa);
   }).catch(() => {}); // si falla, queda la imagen
 }
+
+// de dónde llega la visita (Instagram, TikTok…): viaja en los enlaces hasta la reserva, sin guardar nada
+const from = new URLSearchParams(location.search).get("utm_source");
+if (["instagram", "tiktok", "facebook", "google"].includes(from)) document.querySelectorAll("a[href]").forEach((a) => {
+  const u = new URL(a.href, location.href);
+  if (u.host === location.host || u.host === "equipe.miamtl.com") { u.searchParams.set("utm_source", from); a.href = u.href; }
+});
