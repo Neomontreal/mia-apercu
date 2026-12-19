@@ -12,7 +12,22 @@ const shared = /(^|\.)miamtl\.com$/.test(location.hostname) ? '; Domain=miamtl.c
 const choice = () => document.cookie.match(/(?:^|; )mia_consent=(si|no)/)?.[1];
 const save = (v) => { document.cookie = `mia_consent=${v}; Path=/; Max-Age=15552000; SameSite=Lax${shared}${location.protocol === 'https:' ? '; Secure' : ''}`; };
 
+// Google (Ads): sin ID no hace nada. Al poner el ID hay que nombrar a Google en el aviso y en la política,
+// y volver a pedir el permiso (cambiar el nombre del testigo mia_consent)
+const GTAG_ID = '';
+function gtagEvent(name) { if (GTAG_ID && choice() === 'si') window.gtag?.('event', name); }
+function loadGoogle() {
+  if (!GTAG_ID || window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GTAG_ID);
+  document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=' + GTAG_ID }));
+}
+document.addEventListener('click', (e) => { if (e.target.closest?.('a[href*="/reserver"]')) gtagEvent('reserve_click'); });
+
 function load() {
+  loadGoogle();
   if (!PIXEL_ID || window.fbq) return;
   const q = window.fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
   Object.assign(q, { push: q, loaded: true, version: '2.0', queue: [] });
@@ -27,7 +42,7 @@ function load() {
 document.addEventListener('click', (e) => { if (e.target.closest?.('[data-pixel="lead"]') && choice() === 'si') window.fbq?.('track', 'Lead'); });
 
 // reserva enviada: solo el aviso de que ocurrió, sin datos
-window.miaReserved = () => { if (choice() === 'si') window.fbq?.('track', 'Schedule'); };
+window.miaReserved = () => { gtagEvent('reservation_sent'); if (choice() === 'si') window.fbq?.('track', 'Schedule'); };
 
 const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 let box;
