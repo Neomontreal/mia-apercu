@@ -22,7 +22,7 @@ MIA Cocktail Lounge (also written Mía) is a Latin cocktail lounge in Old Montr�
 - What is MIA Cocktail Lounge? A Latin cocktail lounge in Old Montréal, with signature cocktails, DJs and an upscale nightlife atmosphere.
 - Where is MIA? At 394 rue Saint-Jacques, Montréal (Québec) H2Y 1S1, near Square-Victoria–OACI metro.
 - Which nights is MIA open? Friday and Saturday, 7 pm till late.
-- When is the opening? The official opening is Friday, December 18, 2026. MIA then welcomes guests Friday and Saturday, 7 pm till late.
+- When did MIA open? MIA officially opened on Friday, December 18, 2026, and welcomes guests Friday and Saturday, 7 pm till late.
 - How do I book? Book online from the Reservations page. You can also walk in without a reservation, but booking is recommended.
 - Do you accept Mastercard? Yes, Mastercard is accepted.
 - What kind of food does MIA serve? High-end Latin cuisine. The menu will be revealed soon.
@@ -36,7 +36,7 @@ MIA Cocktail Lounge (also written Mía) is a Latin cocktail lounge in Old Montr�
 - Qu’est-ce que MIA ? MIA est un cocktail lounge latin dans le Vieux-Montréal, avec une cuisine latine haut de gamme, des cocktails signature et des DJ.
 - Où se trouve MIA ? Au 394 rue Saint-Jacques, Montréal (Québec) H2Y 1S1, près du métro Square-Victoria–OACI.
 - Quels soirs MIA est-elle ouverte ? Les vendredis et samedis, de 19 h jusqu’à tard.
-- Quand a lieu l’ouverture ? L’ouverture officielle a lieu le vendredi 18 décembre 2026. MIA reçoit ensuite les vendredis et samedis.
+- Quand MIA a-t-elle ouvert ? MIA a ouvert officiellement le vendredi 18 décembre 2026 et reçoit les vendredis et samedis.
 - Comment réserver ? Réservez en ligne à partir de la page Réservations. Vous pouvez aussi venir sans réservation, mais il est préférable de réserver.
 - Peut-on payer avec Mastercard ? Oui, Mastercard est acceptée.
 - Quel type de cuisine sert MIA ? Une cuisine latine haut de gamme. La carte sera dévoilée bientôt.
@@ -48,11 +48,11 @@ MIA Cocktail Lounge (also written Mía) is a Latin cocktail lounge in Old Montr�
 
 ## Pages
 - [MIA (fr)](https://miamtl.com/)
-- [Latin night à Montréal : vendredi et samedi](https://miamtl.com/guide-latin-night-montreal.html): Soirée latine au Vieux-Montréal : DJ, cocktails signature et cuisine latine chez MIA, dès le 18 décembre 2026.
+- [Latin night à Montréal : vendredi et samedi](https://miamtl.com/guide-latin-night-montreal.html): Soirée latine au Vieux-Montréal : DJ, cocktails signature et cuisine latine chez MIA, les vendredis et samedis.
 - [Party latino à Montréal : la fête au Vieux-Montréal](https://miamtl.com/guide-latin-party-montreal.html): Un party latino qui commence au souper : DJ, cocktails et ambiance lounge chez MIA, 394 rue Saint-Jacques.
 - [Cuisine latine à Montréal : souper au Vieux-Montréal](https://miamtl.com/guide-latin-food-montreal.html): Latin food à Montréal : cuisine latine haut de gamme à partager et cocktails signature chez MIA.
 - [Cocktail lounge latino à Montréal : cocktails et musique](https://miamtl.com/guide-bar-latino-montreal.html): Cocktail lounge latino au Vieux-Montréal : cocktails signature, DJ et ambiance lounge, les vendredis et samedis chez MIA.
-- [Nouveau restaurant dans le Vieux-Montréal : MIA, décembre 2026](https://miamtl.com/guide-nouveau-restaurant-vieux-montreal.html): Nouveau restaurant latin et bar lounge au 394 rue Saint-Jacques, ouverture officielle le vendredi 18 décembre 2026.
+- [Nouveau restaurant dans le Vieux-Montréal : MIA, décembre 2026](https://miamtl.com/guide-nouveau-restaurant-vieux-montreal.html): Nouveau restaurant latin et bar lounge au 394 rue Saint-Jacques, ouvert depuis le vendredi 18 décembre 2026.
 - [Restaurant latin dans le Vieux-Montréal](https://miamtl.com/guide-restaurant-latin-vieux-montreal.html): Ce que propose MIA, restaurant latin au 394 rue Saint-Jacques : cuisine latine haut de gamme, cocktails signature et musique.
 - [Où sortir dans le Vieux-Montréal le vendredi et le samedi](https://miamtl.com/guide-sortir-jeudi-vendredi-samedi.html): Deux soirs, deux ambiances chez MIA : Momentum le vendredi, Célébration le samedi.
 - [Souper puis danser au même endroit, dans le Vieux-Montréal](https://miamtl.com/guide-souper-et-danser-au-meme-endroit.html): Une soirée complète sans changer d’adresse : cuisine latine, cocktails puis DJ chez MIA, restaurant et bar lounge.
@@ -69,11 +69,11 @@ MIA Cocktail Lounge (also written Mía) is a Latin cocktail lounge in Old Montr�
 - [Guides](https://miamtl.com/guides.html)
 - [Questions fréquentes](https://miamtl.com/faq.html)
 - [MIA (en)](https://miamtl.com/en/)
-- [Latin night in Montreal: Friday and Saturday](https://miamtl.com/en/guide-latin-night-montreal.html): Latin night in Old Montréal: DJs, signature cocktails and Latin food at MIA, from December 18, 2026.
+- [Latin night in Montreal: Friday and Saturday](https://miamtl.com/en/guide-latin-night-montreal.html): Latin night in Old Montréal: DJs, signature cocktails and Latin food at MIA.
 - [Latin party in Montreal: Old Montréal after dinner](https://miamtl.com/en/guide-latin-party-montreal.html): A Latin party that starts at dinner: DJs, cocktails and a lounge mood at MIA, 394 rue Saint-Jacques.
 - [Latin food in Montreal: dinner in Old Montréal](https://miamtl.com/en/guide-latin-food-montreal.html): High-end Latin food made for sharing, with signature cocktails, at MIA in Old Montréal.
 - [Latin cocktail lounge in Montreal: cocktails and music](https://miamtl.com/en/guide-bar-latino-montreal.html): Latin cocktail lounge in Old Montréal: signature cocktails, DJs and a lounge mood, Friday and Saturday at MIA.
-- [New restaurant in Old Montréal: MIA, December 2026](https://miamtl.com/en/guide-nouveau-restaurant-vieux-montreal.html): A new Latin restaurant and cocktail lounge at 394 rue Saint-Jacques, officially opening Friday, December 18, 2026.
+- [New restaurant in Old Montréal: MIA, December 2026](https://miamtl.com/en/guide-nouveau-restaurant-vieux-montreal.html): A new Latin restaurant and cocktail lounge at 394 rue Saint-Jacques, open since Friday, December 18, 2026.
 - [Latin restaurant in Old Montréal](https://miamtl.com/en/guide-restaurant-latin-vieux-montreal.html): What MIA offers, a Latin restaurant at 394 rue Saint-Jacques: high-end Latin cuisine, signature cocktails and music.
 - [Where to go out in Old Montréal on Friday and Saturday](https://miamtl.com/en/guide-sortir-jeudi-vendredi-samedi.html): Two nights, two moods at MIA: Momentum on Friday, Célébration on Saturday.
 - [Dinner and dancing in one place in Old Montréal](https://miamtl.com/en/guide-souper-et-danser-au-meme-endroit.html): A full night without changing address: Latin cuisine, cocktails and then DJs at MIA, a restaurant and lounge bar.
@@ -90,11 +90,11 @@ MIA Cocktail Lounge (also written Mía) is a Latin cocktail lounge in Old Montr�
 - [Guides](https://miamtl.com/en/guides.html)
 - [Frequently asked questions](https://miamtl.com/en/faq.html)
 - [MIA (es)](https://miamtl.com/es/)
-- [Latin night en Montreal: viernes y sábado](https://miamtl.com/es/guide-latin-night-montreal.html): Noche latina en el Viejo Montreal: DJ, cocteles de la casa y cocina latina en MIA, desde el 18 de diciembre de 2026.
+- [Latin night en Montreal: viernes y sábado](https://miamtl.com/es/guide-latin-night-montreal.html): Noche latina en el Viejo Montreal: DJ, cocteles de la casa y cocina latina en MIA, viernes y sábados.
 - [Fiesta latina en Montreal: la party del Viejo Montreal](https://miamtl.com/es/guide-latin-party-montreal.html): Una fiesta latina que empieza en la cena: DJ, cocteles y ambiente lounge en MIA, 394 rue Saint-Jacques.
 - [Comida latina en Montreal: cenar en el Viejo Montreal](https://miamtl.com/es/guide-latin-food-montreal.html): Latin food en Montreal: cocina latina de alto nivel para compartir y cocteles de la casa en MIA.
 - [Cocktail lounge latino en Montreal: cocteles y música](https://miamtl.com/es/guide-bar-latino-montreal.html): Cocktail lounge latino en el Viejo Montreal: cocteles de la casa, DJ y ambiente lounge, viernes y sábados en MIA.
-- [Nuevo restaurante en el Viejo Montreal: MIA, diciembre 2026](https://miamtl.com/es/guide-nouveau-restaurant-vieux-montreal.html): Nuevo restaurante latino y bar lounge en el 394 rue Saint-Jacques, apertura oficial el viernes 18 de diciembre de 2026.
+- [Nuevo restaurante en el Viejo Montreal: MIA, diciembre 2026](https://miamtl.com/es/guide-nouveau-restaurant-vieux-montreal.html): Nuevo restaurante latino y bar lounge en el 394 rue Saint-Jacques, abierto desde el viernes 18 de diciembre de 2026.
 - [Restaurante latino en el Viejo Montreal](https://miamtl.com/es/guide-restaurant-latin-vieux-montreal.html): Qué ofrece MIA, restaurante latino en el 394 rue Saint-Jacques: cocina latina de alto nivel, cocteles de la casa y música.
 - [Dónde salir en el Viejo Montreal viernes y sábado](https://miamtl.com/es/guide-sortir-jeudi-vendredi-samedi.html): Dos noches, dos ambientes en MIA: Momentum el viernes, Célébration el sábado.
 - [Cenar y bailar en el mismo lugar, en el Viejo Montreal](https://miamtl.com/es/guide-souper-et-danser-au-meme-endroit.html): Una noche completa sin cambiar de lugar: cocina latina, cocteles y después DJ en MIA, restaurante y bar lounge.
