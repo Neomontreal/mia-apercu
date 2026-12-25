@@ -27,7 +27,7 @@ function loadGoogle() {
 function load() {
   loadGoogle();
   // el píxel de Meta sigue solo en las páginas de reservas y del Año Nuevo; Google también en la portada (ahí llegan sus anuncios)
-  if (!PIXEL_ID || window.fbq || !/reserv|nouvel-an/.test(location.pathname)) return;
+  if (!PIXEL_ID || window.fbq || !/reserv|nouvel-an|soiree/.test(location.pathname)) return;
   const q = window.fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
   Object.assign(q, { push: q, loaded: true, version: '2.0', queue: [] });
   q('set', 'autoConfig', false, PIXEL_ID); // sin lectura automática de botones ni formularios
