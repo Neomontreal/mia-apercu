@@ -1,0 +1,33 @@
+[
+ {
+  "fecha": "2026-12-25",
+  "fr": "Noël latino",
+  "es": "Noël latino",
+  "en": "Noël latino"
+ },
+ {
+  "fecha": "2026-12-26",
+  "fr": "Baila Conmigo",
+  "es": "Baila Conmigo",
+  "en": "Baila Conmigo"
+ },
+ {
+  "fecha": "2026-12-31",
+  "fr": "Nouvel An latino",
+  "es": "Año Nuevo latino",
+  "en": "Latin New Year",
+  "url": "evenement-nouvel-an.html"
+ },
+ {
+  "fecha": "2027-01-01",
+  "fr": "Première fête 2027",
+  "es": "Première fête 2027",
+  "en": "Première fête 2027"
+ },
+ {
+  "fecha": "2027-01-02",
+  "fr": "Fête latine",
+  "es": "Fiesta latina",
+  "en": "Latin party"
+ }
+]
