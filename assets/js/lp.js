@@ -19,7 +19,8 @@ function weekly() {
 const buttons = document.querySelectorAll('[data-proximo]');
 const dayName = (ev, t) => (ev.fecha === tonight ? t.now : new Intl.DateTimeFormat(t.loc, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(ev.fecha + 'T12:00:00Z')));
 const link = (ev, t) => ev.url || `https://equipe.miamtl.com/reserver?date=${ev.fecha}${t.q}`;
-if (buttons.length) {
+const agenda = document.querySelector('[data-lista]');
+if (buttons.length || agenda) {
   const list = await fetch(new URL('../prochaines.json', import.meta.url), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   const next = list.filter((e) => e.fecha >= tonight).sort((a, b) => a.fecha.localeCompare(b.fecha));
   const ev = next[0] || weekly();
@@ -30,7 +31,43 @@ if (buttons.length) {
     a.replaceChildren(small, ev[lang] || t.weekly);
     a.href = link(ev, t);
   }
+
+  // los dos próximos eventos; si la lista se acaba, se completa con los siguientes viernes y sábados
+  if (agenda) {
+    const lang = agenda.dataset.lista, t = T[lang] || T.fr;
+    const dos = next.slice(0, 2);
+    const d = new Date((dos.at(-1)?.fecha || tonight) + 'T12:00:00Z');
+    if (dos.length) d.setUTCDate(d.getUTCDate() + 1);
+    while (dos.length < 2) {
+      if ([5, 6].includes(d.getUTCDay())) dos.push({ fecha: d.toISOString().slice(0, 10) });
+      d.setUTCDate(d.getUTCDate() + 1);
+    }
+    const el = (tag, className, textContent) => Object.assign(document.createElement(tag), { className, textContent });
+    const part = (f, o) => new Intl.DateTimeFormat(t.loc, { ...o, timeZone: 'UTC' }).format(new Date(f + 'T12:00:00Z'));
+    agenda.replaceChildren(...dos.map((e, i) => {
+      const a = el('a', 'ev', '');
+      a.href = link(e, t);
+      a.style.setProperty('--d', `${i * 140}ms`);
+      const fecha = el('span', 'ev-fecha', '');
+      fecha.append(el('b', '', part(e.fecha, { day: 'numeric' })), el('i', '', part(e.fecha, { month: 'short' })));
+      const nombre = el('span', 'ev-nombre', '');
+      nombre.append(el('small', '', e.fecha === tonight ? t.now : part(e.fecha, { weekday: 'long' })), el('b', '', e[lang] || t.weekly));
+      a.append(fecha, nombre, el('span', 'ev-ir', '→'));
+      return a;
+    }));
+    aparecer(agenda.querySelectorAll('.ev'));
+  }
 }
+
+// entrada suave de cada bloque al bajar (sin JavaScript o con «menos movimiento», todo se ve desde el inicio)
+function aparecer(elements) {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  for (const el of elements) { el.classList.add('rv'); io.observe(el); }
+}
+aparecer(document.querySelectorAll('[data-rv]'));
 
 // el video no se pausa nunca desde aquí: en iPhone con ahorro de batería, Safari no deja reanudarlo sin un toque
 const video = document.querySelector('.lp .hero video');
