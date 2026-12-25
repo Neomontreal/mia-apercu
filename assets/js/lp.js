@@ -29,17 +29,34 @@ if (buttons.length) {
   }
 }
 
-// al bajar, el video se desvanece (solo en pantallas angostas y si la persona no pidió menos movimiento)
+// el video no se pausa nunca desde aquí: en iPhone con ahorro de batería, Safari no deja reanudarlo sin un toque
 const video = document.querySelector('.lp .hero video');
-if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const narrow = matchMedia('(max-width: 899px)');
-  let waiting = false;
-  const paint = () => {
-    waiting = false;
-    const k = narrow.matches ? Math.min(1, scrollY / (video.parentElement.offsetHeight * 0.9)) : 0;
-    video.style.opacity = 1 - k;
-    video.style.transform = `translateY(${k * 18}%) scale(${1 + k * 0.08})`;
-    if (k >= 1) video.pause(); else if (video.paused) video.play().catch(() => {});
-  };
-  addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(paint); } }, { passive: true });
+if (video) {
+  video.muted = true;
+  const boton = Object.assign(document.createElement('button'), { type: 'button', className: 'vplay', hidden: true });
+  boton.setAttribute('aria-label', { es: 'Reproducir el video', en: 'Play the video' }[document.documentElement.lang.slice(0, 2)] || 'Lire la vidéo');
+  video.parentElement.append(boton);
+  const play = () => { if (video.paused) video.play().catch(() => { boton.hidden = false; }); };
+  video.addEventListener('playing', () => { boton.hidden = true; });
+  boton.addEventListener('click', play);
+  // al volver de otra app o del historial, y con el primer toque (sirve aunque el ahorro de batería bloquee el arranque)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+  addEventListener('pageshow', play);
+  addEventListener('touchend', play, { passive: true });
+  addEventListener('click', play);
+  play();
+  setTimeout(() => { if (video.paused) boton.hidden = false; }, 2500);
+
+  // al bajar, el video se desvanece (solo en pantallas angostas y si la persona no pidió menos movimiento)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const narrow = matchMedia('(max-width: 899px)');
+    let waiting = false;
+    const paint = () => {
+      waiting = false;
+      const k = narrow.matches ? Math.max(0, Math.min(1, scrollY / (video.parentElement.offsetHeight * 0.9))) : 0;
+      video.style.opacity = 1 - k;
+      video.style.transform = `translateY(${k * 18}%) scale(${1 + k * 0.08})`;
+    };
+    addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(paint); } }, { passive: true });
+  }
 }
