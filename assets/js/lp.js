@@ -17,24 +17,13 @@ function weekly() {
 }
 
 const buttons = document.querySelectorAll('[data-proximo]');
-const grid = document.querySelector('[data-lista]');
 const dayName = (ev, t) => (ev.fecha === tonight ? t.now : new Intl.DateTimeFormat(t.loc, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(ev.fecha + 'T12:00:00Z')));
 const link = (ev, t) => ev.url || `https://equipe.miamtl.com/reserver?date=${ev.fecha}${t.q}`;
-if (buttons.length || grid) {
+if (buttons.length) {
   const list = await fetch(new URL('../prochaines.json', import.meta.url), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   const next = list.filter((e) => e.fecha >= tonight).sort((a, b) => a.fecha.localeCompare(b.fecha));
   const ev = next[0] || weekly();
 
-  // abajo: solo las tres próximas con afiche; si no queda ninguna, se deja el enlace a la lista
-  if (grid && next.length) {
-    const lang = grid.dataset.lista, t = T[lang] || T.fr;
-    grid.replaceChildren(...next.slice(0, 3).map((e) => {
-      const a = Object.assign(document.createElement('a'), { href: link(e, t) });
-      const img = Object.assign(document.createElement('img'), { src: new URL('../img/' + e.img, import.meta.url), alt: e[lang], width: 1125, height: 1500, loading: 'lazy' });
-      a.append(img, Object.assign(document.createElement('span'), { textContent: dayName(e, t) }), Object.assign(document.createElement('b'), { textContent: e[lang] }));
-      return a;
-    }));
-  }
   for (const a of buttons) {
     const lang = a.dataset.proximo, t = T[lang] || T.fr;
     const small = Object.assign(document.createElement('small'), { textContent: dayName(ev, t) });
@@ -50,7 +39,20 @@ if (video) {
   const boton = Object.assign(document.createElement('button'), { type: 'button', className: 'vplay', hidden: true });
   boton.setAttribute('aria-label', { es: 'Reproducir el video', en: 'Play the video' }[document.documentElement.lang.slice(0, 2)] || 'Lire la vidéo');
   video.parentElement.append(boton);
-  const play = () => { if (video.paused) video.play().catch(() => { boton.hidden = false; }); };
+  // en ahorro de batería el iPhone no arranca ningún <video>, pero Safari sí anima un MP4 puesto como imagen.
+  // Los navegadores que no lo admiten dan error y se quedan con el botón de reproducir.
+  let media = video, probando = false;
+  const respaldo = () => {
+    if (probando) return;
+    probando = true;
+    const img = new Image();
+    img.className = 'vimg';
+    img.alt = video.getAttribute('aria-label') || '';
+    img.onload = () => { video.pause(); video.hidden = true; video.after(img); img.style.cssText = video.style.cssText; media = img; boton.hidden = true; };
+    img.onerror = () => { boton.hidden = false; };
+    img.src = video.querySelector('source[src*="h264"]').src;
+  };
+  const play = () => { if (media === video && video.paused) video.play().catch((e) => { if (e.name === 'NotAllowedError') respaldo(); }); };
   video.addEventListener('playing', () => { boton.hidden = true; });
   boton.addEventListener('click', play);
   // al volver de otra app o del historial, y con el primer toque (sirve aunque el ahorro de batería bloquee el arranque)
@@ -59,7 +61,7 @@ if (video) {
   addEventListener('touchend', play, { passive: true });
   addEventListener('click', play);
   play();
-  setTimeout(() => { if (video.paused) boton.hidden = false; }, 2500);
+  setTimeout(() => { if (media === video && video.paused) respaldo(); }, 2500);
 
   // al bajar, el video se desvanece (solo en pantallas angostas y si la persona no pidió menos movimiento)
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -67,9 +69,9 @@ if (video) {
     let waiting = false;
     const paint = () => {
       waiting = false;
-      const k = narrow.matches ? Math.max(0, Math.min(1, scrollY / (video.parentElement.offsetHeight * 0.9))) : 0;
-      video.style.opacity = 1 - k;
-      video.style.transform = `translateY(${k * 18}%) scale(${1 + k * 0.08})`;
+      const k = narrow.matches ? Math.max(0, Math.min(1, scrollY / (media.parentElement.offsetHeight * 0.9))) : 0;
+      media.style.opacity = 1 - k;
+      media.style.transform = `translateY(${k * 18}%) scale(${1 + k * 0.08})`;
     };
     addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(paint); } }, { passive: true });
   }
