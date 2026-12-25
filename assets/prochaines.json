@@ -1,18 +1,21 @@
 [
  {
   "fecha": "2026-12-25",
+  "img": "ev-25dic-34.webp",
   "fr": "Noël latino",
   "es": "Noël latino",
   "en": "Noël latino"
  },
  {
   "fecha": "2026-12-26",
+  "img": "ev-26dic-34.webp?v=b26",
   "fr": "Baila Conmigo",
   "es": "Baila Conmigo",
   "en": "Baila Conmigo"
  },
  {
   "fecha": "2026-12-31",
+  "img": "ev-nye-34.webp",
   "fr": "Nouvel An latino",
   "es": "Año Nuevo latino",
   "en": "Latin New Year",
@@ -20,12 +23,14 @@
  },
  {
   "fecha": "2027-01-01",
+  "img": "ev-1ene-34.webp",
   "fr": "Première fête 2027",
   "es": "Première fête 2027",
   "en": "Première fête 2027"
  },
  {
   "fecha": "2027-01-02",
+  "img": "ev-2ene-34.webp",
   "fr": "Fête latine",
   "es": "Fiesta latina",
   "en": "Latin party"

@@ -17,15 +17,29 @@ function weekly() {
 }
 
 const buttons = document.querySelectorAll('[data-proximo]');
-if (buttons.length) {
+const grid = document.querySelector('[data-lista]');
+const dayName = (ev, t) => (ev.fecha === tonight ? t.now : new Intl.DateTimeFormat(t.loc, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(ev.fecha + 'T12:00:00Z')));
+const link = (ev, t) => ev.url || `https://equipe.miamtl.com/reserver?date=${ev.fecha}${t.q}`;
+if (buttons.length || grid) {
   const list = await fetch(new URL('../prochaines.json', import.meta.url), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
-  const ev = list.filter((e) => e.fecha >= tonight).sort((a, b) => a.fecha.localeCompare(b.fecha))[0] || weekly();
+  const next = list.filter((e) => e.fecha >= tonight).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const ev = next[0] || weekly();
+
+  // abajo: solo las tres próximas con afiche; si no queda ninguna, se deja el enlace a la lista
+  if (grid && next.length) {
+    const lang = grid.dataset.lista, t = T[lang] || T.fr;
+    grid.replaceChildren(...next.slice(0, 3).map((e) => {
+      const a = Object.assign(document.createElement('a'), { href: link(e, t) });
+      const img = Object.assign(document.createElement('img'), { src: new URL('../img/' + e.img, import.meta.url), alt: e[lang], width: 1125, height: 1500, loading: 'lazy' });
+      a.append(img, Object.assign(document.createElement('span'), { textContent: dayName(e, t) }), Object.assign(document.createElement('b'), { textContent: e[lang] }));
+      return a;
+    }));
+  }
   for (const a of buttons) {
     const lang = a.dataset.proximo, t = T[lang] || T.fr;
-    const day = ev.fecha === tonight ? t.now : new Intl.DateTimeFormat(t.loc, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(ev.fecha + 'T12:00:00Z'));
-    const small = Object.assign(document.createElement('small'), { textContent: day });
+    const small = Object.assign(document.createElement('small'), { textContent: dayName(ev, t) });
     a.replaceChildren(small, ev[lang] || t.weekly);
-    a.href = ev.url || `https://equipe.miamtl.com/reserver?date=${ev.fecha}${t.q}`;
+    a.href = link(ev, t);
   }
 }
 
