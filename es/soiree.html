@@ -60,11 +60,11 @@
 .lp .desde{margin-top:6px;color:var(--arena)}.lp .ver{margin-top:10px;font-size:14px}
 .lp .tira{margin:18px -20px 0;overflow:hidden}.lp .tira>div{display:flex;width:max-content;animation:tira 26s linear infinite}.lp .tira figure{width:142px;margin:0 6px}.lp .tira img{display:block;width:142px;height:142px;object-fit:cover;border-radius:16px}.lp .tira figcaption{font-size:12px;line-height:1.35;margin-top:8px}
 @keyframes tira{to{transform:translateX(-50%)}}
-.lp .curso{margin-top:30px}.lp .curso h3{font:400 12px Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--arena);margin-bottom:8px}.lp .curso ul{list-style:none}.lp .curso li{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.lp .curso img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}.lp .curso img+span{text-align:left;flex:1}
+.lp .curso{margin-top:30px}.lp .curso h3{font:400 12px Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--arena);margin-bottom:8px}.lp .curso ul{list-style:none}.lp .curso li{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.lp .curso li.sinfoto{justify-content:flex-start;padding-left:100px;text-align:left}.lp .curso img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}.lp .curso img+span{text-align:left;flex:1}
 .lp #menu{scroll-margin-top:20px}
 @media(prefers-reduced-motion:reduce){.lp .tira{overflow-x:auto}.lp .tira>div{animation:none}}
-.lp .hero video{will-change:opacity,transform}
-.lp .hero img.vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;will-change:opacity,transform}.lp .hero video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.lp .velo{position:absolute;inset:0;z-index:-1;background:var(--dark);opacity:0;pointer-events:none}
+.lp .hero img.vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.lp .hero video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .lp .vplay{position:absolute;left:50%;top:45%;z-index:3;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:1px solid var(--arena);background:rgba(11,11,12,.55);cursor:pointer}.lp .vplay::after{content:"";position:absolute;left:27px;top:22px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--arena)}.lp .vplay[hidden]{display:none}
 .lp .cab .head{display:flex;flex-direction:column;gap:22px;padding-top:0;position:relative;z-index:2;margin-top:-30px}
 .lp .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px;margin:0 auto}
@@ -90,6 +90,6 @@
 </main>
 <footer><p>394 rue Saint-Jacques · Vieux-Montréal</p><p><a class="u" href="https://www.google.com/maps/search/?api=1&query=394+rue+Saint-Jacques%2C+Montr%C3%A9al" target="_blank" rel="noopener">Cómo llegar</a> · <a class="u" href="../es/confidentialite.html">Loi 25</a></p></footer>
 <script type="module" src="../assets/js/consent.js?v=lp25"></script>
-<script type="module" src="../assets/js/lp.js?v=7"></script>
+<script type="module" src="../assets/js/lp.js?v=8"></script>
 </body>
 </html>

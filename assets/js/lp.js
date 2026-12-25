@@ -100,28 +100,20 @@ if (video) {
   play();
   setTimeout(() => { if (media === video && video.paused) respaldo(); }, 2500);
 
-  // Al volver arriba se reanuda; la imagen de respaldo se reinicia, porque Safari puede dejar de pintarla fuera de pantalla.
+  // Al bajar, el video se apaga con un velo encima. No se le toca ni la opacidad ni el tamaño:
+  // en iPhone eso podía dejarlo en blanco al volver a subir.
   const hero = video.parentElement;
   if ('IntersectionObserver' in window) {
-    let fuera = false;
-    new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) { fuera = true; return; }
-      if (!fuera) return;
-      fuera = false;
-      if (media === video) play();
-      else { const nueva = media.cloneNode(); media.replaceWith(nueva); media = nueva; }
-    }).observe(document.querySelector('.lp .cab'));
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); }).observe(document.querySelector('.lp .cab'));
   }
-
-  // al bajar, se desvanece el recuadro entero (foto y video juntos), sin llegar a cero para que el navegador lo siga pintando
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const narrow = matchMedia('(max-width: 899px)');
+    const velo = Object.assign(document.createElement('div'), { className: 'velo' });
+    hero.append(velo);
     let waiting = false;
     const paint = () => {
       waiting = false;
-      const k = narrow.matches ? Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * 0.9))) : 0;
-      hero.style.opacity = k ? Math.max(0.02, 1 - k) : '';
-      hero.style.transform = k ? `translateY(${k * 18}%) scale(${1 + k * 0.08})` : '';
+      velo.style.opacity = narrow.matches ? Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * 0.9))) : 0;
     };
     addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(paint); } }, { passive: true });
     addEventListener('pageshow', paint);
