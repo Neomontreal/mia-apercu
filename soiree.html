@@ -18,9 +18,14 @@
 .lp .sec{max-width:560px;margin:0 auto;padding:56px 22px;text-align:center}
 .lp h2{font-size:clamp(34px,8vw,52px);margin-bottom:16px}
 .lp .stack{display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;max-width:340px;margin:0 auto}
-.lp .steps{list-style:none;text-align:left;counter-reset:s}.lp .steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:18px 0;border-top:1px solid var(--line)}
-.lp .steps li::before{content:counter(s);grid-row:span 2;font-size:30px;line-height:1;color:var(--arena)}
-.lp .steps b{font-weight:500;color:var(--arena)}
+.lp .steps{list-style:none;text-align:left;counter-reset:s;position:relative;margin-top:26px}
+.lp .steps::before,.lp .steps::after{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:1px;background:var(--line)}
+.lp .steps::after{background:var(--arena);transform-origin:top;transform:scaleY(var(--p,1));transition:transform .5s cubic-bezier(.25,.6,.3,1)}
+.lp .steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;column-gap:18px;align-content:start;padding:0 0 38px}.lp .steps li:last-child{padding-bottom:0}
+.lp .steps li::before{content:counter(s);grid-row:span 2;position:relative;z-index:1;width:44px;height:44px;border-radius:50%;border:1px solid var(--arena);background:var(--arena);color:#0B0B0C;display:flex;align-items:center;justify-content:center;font-size:19px;transition:background .6s ease,color .6s ease,transform .7s cubic-bezier(.45,0,.2,1),box-shadow .8s ease;box-shadow:0 0 22px rgba(196,165,112,.35)}
+.lp .steps b{font-weight:500;font-size:19px;color:var(--arena)}.lp .steps b,.lp .steps span{grid-column:2;transition:opacity .7s cubic-bezier(.45,0,.2,1),transform .8s cubic-bezier(.45,0,.2,1),filter .7s ease}.lp .steps span{transition-delay:.1s}
+.lp .steps.vivo li:not(.on)::before{background:#0B0B0C;color:var(--arena);transform:scale(.8);box-shadow:none}
+.lp .steps.vivo li:not(.on) b,.lp .steps.vivo li:not(.on) span{opacity:.18;transform:translateX(26px);filter:blur(5px)}
 .lp .card{border:1px solid var(--line);border-radius:18px;padding:28px 22px;margin:14px 0}
 .lp .precio{font-size:46px;line-height:1.2;margin:6px 0;color:var(--arena)}
 .lp .card ul{margin:14px 0 22px}.lp .card li{padding:7px 0;border-top:1px solid var(--line)}
@@ -37,6 +42,17 @@
 .lp .ev{display:grid;grid-template-columns:64px 1fr 24px;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;text-align:left}.lp .ev.rv{transition:opacity 1s cubic-bezier(.45,0,.2,1),transform 1.1s cubic-bezier(.45,0,.2,1),border-color .4s ease;transition-delay:var(--d,0ms)}.lp .ev:hover,.lp .ev:active{border-color:var(--arena)}
 .lp .ev-fecha{display:flex;flex-direction:column;align-items:center;border-right:1px solid var(--line);padding-right:14px}.lp .ev-fecha b{font:300 34px/1.1 "Helvetica Neue",Jost,sans-serif;color:var(--arena)}.lp .ev-fecha i{font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
 .lp .ev-nombre small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}.lp .ev-nombre b{display:block;font-weight:400;font-size:20px;line-height:1.3}.lp .ev-ir{color:var(--arena);font-size:20px}
+@property --a{syntax:"<angle>";inherits:false;initial-value:360deg}
+.lp .ev{position:relative}
+.lp .ev::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;--a:360deg;background:conic-gradient(from -90deg,var(--arena) var(--a),transparent 0);opacity:.7;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:--a 1.8s cubic-bezier(.45,0,.2,1) calc(var(--d,0ms) + 300ms)}
+.lp .ev.rv:not(.in){transform:perspective(700px) rotateX(28deg) translateY(56px) scale(.94)}.lp .ev.rv:not(.in)::before{--a:0deg}
+.lp .ev-fecha,.lp .ev-nombre{overflow:hidden}
+.lp .ev-fecha b,.lp .ev-fecha i,.lp .ev-nombre small,.lp .ev-nombre b,.lp .ev-ir{transition:transform .9s cubic-bezier(.45,0,.2,1),opacity .9s ease;transition-delay:calc(var(--d,0ms) + 450ms)}
+.lp .ev-fecha i,.lp .ev-nombre b{transition-delay:calc(var(--d,0ms) + 580ms)}.lp .ev-ir{transition-delay:calc(var(--d,0ms) + 800ms)}
+.lp .ev.rv:not(.in) .ev-fecha b,.lp .ev.rv:not(.in) .ev-fecha i{transform:translateY(110%);opacity:0}
+.lp .ev.rv:not(.in) .ev-nombre small,.lp .ev.rv:not(.in) .ev-nombre b{transform:translateX(-34px);opacity:0}
+.lp .ev.rv:not(.in) .ev-ir{transform:translateX(-18px);opacity:0}
+@media(prefers-reduced-motion:reduce){.lp .steps *,.lp .steps::after,.lp .ev *,.lp .ev::before{transition:none!important}}
 .lp .hero video{will-change:opacity,transform}
 .lp .hero img.vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;will-change:opacity,transform}.lp .hero video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .lp .vplay{position:absolute;left:50%;top:45%;z-index:3;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:1px solid var(--arena);background:rgba(11,11,12,.55);cursor:pointer}.lp .vplay::after{content:"";position:absolute;left:27px;top:22px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--arena)}.lp .vplay[hidden]{display:none}
@@ -54,16 +70,16 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top"><a href="./" class="brand"><img src="assets/mia-logo-cocktail-lounge.svg?v=1" alt="MIA Cocktail Lounge" width="104" height="58"></a><nav class="langs" aria-label="Langue"><a href="soiree.html" hreflang="fr" lang="fr" aria-current="true">FR</a><a href="es/soiree.html" hreflang="es" lang="es">ES</a><a href="en/soiree.html" hreflang="en" lang="en">EN</a></nav></header>
 <main id="contenu">
-<div class="cab"><section class="hero"><video muted autoplay loop playsinline preload="auto" poster="assets/video/lp.jpg" aria-label="Ambiance d’une soirée à MIA"><source src="assets/video/lp-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/video/lp-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"'><source src="assets/video/lp-h264.mp4" type="video/mp4"></video></section>
+<div class="cab"><section class="hero" style="background:url(assets/video/lp.jpg) center/cover"><video muted autoplay loop playsinline preload="auto" poster="assets/video/lp.jpg" aria-label="Ambiance d’une soirée à MIA"><source src="assets/video/lp-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/video/lp-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"'><source src="assets/video/lp-h264.mp4" type="video/mp4"></video></section>
 <section class="sec head"><div class="duo"><a class="pill solid" href="https://equipe.miamtl.com/reserver">Réserver</a><a class="pill" data-proximo="fr" href="evenements.html">Événements</a></div><h1>Pas un club<br>Une expérience latine</h1><p>Une collection de cocktails exclusifs au Vieux-Montréal</p></section></div>
 <section class="sec" style="padding-top:8px"><h2 data-rv>La nuit a un accent latin</h2><p class="lead" data-rv style="--d:90ms">Un cocktail lounge au cœur du Vieux-Montréal : on vient pour un verre, on reste pour danser</p><ul class="beats"><li data-rv style="--d:0ms"><b>Les cocktails</b><span>Une collection signature, à découvrir verre après verre</span></li><li data-rv style="--d:120ms"><b>La musique</b><span>DJ dès 22 h, sur des rythmes latins</span></li><li data-rv style="--d:240ms"><b>La piste</b><span>Les vendredis et samedis, de 19 h jusqu’à tard</span></li></ul></section>
-<section class="sec" style="padding-top:0"><h2 data-rv>Votre soirée en quatre temps</h2><ol class="steps"><li data-rv style="--d:0ms"><b>Choisissez votre soir</b><span>Vendredi ou samedi, en ligne en un instant</span></li><li data-rv style="--d:90ms"><b>Dites-nous votre heure</b><span>Votre code QR vous attend</span></li><li data-rv style="--d:180ms"><b>Montrez votre code</b><span>L’hôte vous accueille et vous place</span></li><li data-rv style="--d:270ms"><b>Laissez la nuit monter</b><span>Cocktails dès 19 h, DJ dès 22 h</span></li></ol></section>
+<section class="sec" style="padding-top:0"><h2 data-rv>Votre soirée en quatre temps</h2><ol class="steps"><li><b>Choisissez votre soir</b><span>Vendredi ou samedi, en ligne en un instant</span></li><li><b>Dites-nous votre heure</b><span>Votre code QR vous attend</span></li><li><b>Montrez votre code</b><span>L’hôte vous accueille et vous place</span></li><li><b>Laissez la nuit monter</b><span>Cocktails dès 19 h, DJ dès 22 h</span></li></ol></section>
 <section class="sec" style="padding-top:0"><h2 data-rv>Prochaines soirées</h2><div class="agenda" data-lista="fr"><a class="pill" href="evenements.html">Événements à venir</a></div><p style="margin-top:18px" data-rv><a class="u" href="evenements.html">Tous les événements</a></p></section>
 <section class="sec" style="padding-top:0"><div class="stack" data-rv><a class="pill" href="menu-ouverture.html">Voir le menu</a><a class="pill" href="https://www.google.com/maps/search/?api=1&query=394+rue+Saint-Jacques%2C+Montr%C3%A9al" target="_blank" rel="noopener">Voir l’itinéraire</a></div><p data-rv style="margin-top:22px">394 rue Saint-Jacques · Vieux-Montréal</p><p class="soft" data-rv>Les vendredis et samedis, de 19 h jusqu’à tard · DJ dès 22 h</p></section>
 <section class="sec" style="padding-top:0"><div class="duo"><a class="pill solid" href="https://equipe.miamtl.com/reserver">Réserver</a><a class="pill" data-proximo="fr" href="evenements.html">Événements</a></div><p style="margin-top:26px"><a class="u" href="https://www.instagram.com/mia.vieuxmontreal/" target="_blank" rel="noopener">Instagram</a> · <a class="u" href="https://www.facebook.com/people/MIA-Vieux-Montr%C3%A9al/61596655877334/" target="_blank" rel="noopener">Facebook</a> · <a class="u" href="faq.html">Questions fréquentes</a></p></section>
 </main>
 <footer><p>394 rue Saint-Jacques · Vieux-Montréal</p><p><a class="u" href="https://www.google.com/maps/search/?api=1&query=394+rue+Saint-Jacques%2C+Montr%C3%A9al" target="_blank" rel="noopener">Itinéraire</a> · <a class="u" href="confidentialite.html">Loi 25</a></p></footer>
 <script type="module" src="assets/js/consent.js?v=lp25"></script>
-<script type="module" src="assets/js/lp.js?v=6"></script>
+<script type="module" src="assets/js/lp.js?v=7"></script>
 </body>
 </html>

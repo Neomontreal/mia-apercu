@@ -85,7 +85,7 @@ if (video) {
     const img = new Image();
     img.className = 'vimg';
     img.alt = video.getAttribute('aria-label') || '';
-    img.onload = () => { video.pause(); video.hidden = true; video.after(img); img.style.cssText = video.style.cssText; media = img; boton.hidden = true; };
+    img.onload = () => { video.pause(); video.hidden = true; video.after(img); media = img; boton.hidden = true; };
     img.onerror = () => { boton.hidden = false; };
     img.src = video.querySelector('source[src*="h264"]').src;
   };
@@ -100,16 +100,48 @@ if (video) {
   play();
   setTimeout(() => { if (media === video && video.paused) respaldo(); }, 2500);
 
-  // al bajar, el video se desvanece (solo en pantallas angostas y si la persona no pidió menos movimiento)
+  // Al volver arriba se reanuda; la imagen de respaldo se reinicia, porque Safari puede dejar de pintarla fuera de pantalla.
+  const hero = video.parentElement;
+  if ('IntersectionObserver' in window) {
+    let fuera = false;
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) { fuera = true; return; }
+      if (!fuera) return;
+      fuera = false;
+      if (media === video) play();
+      else { const nueva = media.cloneNode(); media.replaceWith(nueva); media = nueva; }
+    }).observe(document.querySelector('.lp .cab'));
+  }
+
+  // al bajar, se desvanece el recuadro entero (foto y video juntos), sin llegar a cero para que el navegador lo siga pintando
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const narrow = matchMedia('(max-width: 899px)');
     let waiting = false;
     const paint = () => {
       waiting = false;
-      const k = narrow.matches ? Math.max(0, Math.min(1, scrollY / (media.parentElement.offsetHeight * 0.9))) : 0;
-      media.style.opacity = 1 - k;
-      media.style.transform = `translateY(${k * 18}%) scale(${1 + k * 0.08})`;
+      const k = narrow.matches ? Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * 0.9))) : 0;
+      hero.style.opacity = k ? Math.max(0.02, 1 - k) : '';
+      hero.style.transform = k ? `translateY(${k * 18}%) scale(${1 + k * 0.08})` : '';
     };
     addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(paint); } }, { passive: true });
+    addEventListener('pageshow', paint);
   }
+}
+
+// «cómo funciona»: la línea dorada avanza con el dedo y cada paso se enciende cuando la línea llega a él
+const pasos = document.querySelector('.lp .steps');
+if (pasos && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  pasos.classList.add('vivo');
+  let pendiente = false;
+  const avanzar = () => {
+    pendiente = false;
+    const r = pasos.getBoundingClientRect();
+    const fin = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const linea = fin ? r.height : Math.max(0, Math.min(r.height, innerHeight * 0.72 - r.top));
+    pasos.style.setProperty('--p', r.height ? linea / r.height : 0);
+    for (const li of pasos.children) li.classList.toggle('on', linea >= li.offsetTop + 24);
+  };
+  addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(avanzar); } }, { passive: true });
+  addEventListener('resize', avanzar);
+  avanzar();
 }
