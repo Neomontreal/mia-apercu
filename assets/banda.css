@@ -1,0 +1,16 @@
+.mia-banda{position:fixed;top:0;left:0;right:0;height:34px;z-index:60;overflow:hidden;background:#C4A570;color:#0B0B0C;display:flex;align-items:center;text-decoration:none}
+.mia-banda-pista{display:flex;width:max-content;animation:mia-corre 60s linear infinite}
+.mia-banda-pista>div{display:flex;white-space:nowrap}
+.mia-banda span{font:500 13px/1 "Helvetica Neue",Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:0 14px}
+.mia-banda span::after{content:"✦";padding-left:28px;opacity:.7}
+@keyframes mia-corre{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mia-banda-pista{animation-duration:240s}}
+html.con-banda body{padding-top:34px}
+html.con-banda .top{top:34px}
+.mia-nye{display:none;align-items:center;border-radius:999px;background:#C4A570;color:#0B0B0C;font:500 11px/1 "Helvetica Neue",Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;min-height:0;white-space:nowrap;text-decoration:none}
+.top .mia-nye{color:#0B0B0C}
+.top .sheet nav .mia-nye.en-menu{display:flex;font-size:12px;padding:13px 18px;margin-bottom:14px;min-height:0;color:#0B0B0C}
+.menu-open .mia-nye.en-cabeza{visibility:hidden}
+.top .mia-nye.en-cabeza{display:flex;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.top .mia-nye.en-cabeza.sola{position:static;transform:none;margin-left:auto;margin-right:12px}
+@media(min-width:900px){.top .mia-nye.en-cabeza{display:none}.top .top-nav .mia-nye.en-nav{display:flex;margin-top:-8px;color:#0B0B0C;font-size:11px}}
