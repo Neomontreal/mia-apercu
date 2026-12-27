@@ -14,3 +14,6 @@ html.con-banda .top{top:34px}
 .top .mia-nye.en-cabeza{display:flex;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .top .mia-nye.en-cabeza.sola{position:static;transform:none;margin-left:auto;margin-right:12px}
 @media(min-width:900px){.top .mia-nye.en-cabeza{display:none}.top .top-nav .mia-nye.en-nav{display:flex;margin-top:-8px;color:#0B0B0C;font-size:11px}}
+.mia-cierre{position:fixed;left:12px;right:12px;top:116px;margin:0 auto;max-width:460px;z-index:70;background:#0B0B0C;border:1px solid #C4A570;border-radius:18px;padding:18px 44px 18px 18px;color:#F5F1EA;font:400 14px/1.45 "Helvetica Neue",Jost,sans-serif;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.55)}
+.mia-cierre b{display:block;color:#C4A570;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.mia-cierre button{position:absolute;top:4px;right:4px;width:40px;height:40px;background:none;border:0;color:#F5F1EA;font-size:18px;cursor:pointer}

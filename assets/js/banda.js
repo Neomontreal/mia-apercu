@@ -25,3 +25,23 @@
   };
   document.head.append(css);
 })();
+
+// Aviso de cierre por renovación (8 y 9 de enero de 2027). Sale el 1 de enero a las 6:00 de Montreal (después de la fiesta del 31) y se quita solo el 10.
+(() => {
+  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(Date.now() - 6 * 36e5);
+  if (hoy < '2027-01-01' || hoy > '2027-01-09' || sessionStorage.getItem('mia-cierre')) return;
+  const t = {
+    es: ['Cerrado por renovación', 'El 8 y 9 de enero. Regresamos la semana del 11 de enero', 'Cerrar'],
+    en: ['Closed for renovations', 'January 8 and 9. We’re back the week of January 11', 'Close'],
+  }[document.documentElement.lang.slice(0, 2)] || ['Fermé pour rénovations', 'Les 8 et 9 janvier. De retour la semaine du 11 janvier', 'Fermer'];
+  const self = document.currentScript.src;
+  const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+  const css = el('link', { rel: 'stylesheet', href: new URL('../banda.css?v=2', self).href });
+  css.onload = () => {
+    const x = el('button', { type: 'button', ariaLabel: t[2] }, '✕');
+    const box = el('aside', { className: 'mia-cierre', role: 'status' }, el('b', {}, t[0]), t[1], x);
+    x.onclick = () => { sessionStorage.setItem('mia-cierre', '1'); box.remove(); };
+    document.body.append(box);
+  };
+  document.head.append(css);
+})();
