@@ -9,10 +9,14 @@ const T = {
   en: { loc: 'en-CA', now: 'Tonight', weekly: 'Latin party', q: '&lang=en' },
 };
 
+// Cerrado por remodelación (Joshua, 28-12-2026): no se proponen esas noches
+const cerrado = (f) => f >= '2027-01-01' && f <= '2027-01-13';
+const noche = (d) => [5, 6].includes(d.getUTCDay()) && !cerrado(d.toISOString().slice(0, 10));
+
 // próximo viernes o sábado (noches fijas), contando hoy
 function weekly() {
   const d = new Date(tonight + 'T12:00:00Z');
-  while (![5, 6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1);
+  while (!noche(d)) d.setUTCDate(d.getUTCDate() + 1);
   return { fecha: d.toISOString().slice(0, 10) };
 }
 
@@ -39,7 +43,7 @@ if (buttons.length || agenda) {
     const d = new Date((dos.at(-1)?.fecha || tonight) + 'T12:00:00Z');
     if (dos.length) d.setUTCDate(d.getUTCDate() + 1);
     while (dos.length < 2) {
-      if ([5, 6].includes(d.getUTCDay())) dos.push({ fecha: d.toISOString().slice(0, 10) });
+      if (noche(d)) dos.push({ fecha: d.toISOString().slice(0, 10) });
       d.setUTCDate(d.getUTCDate() + 1);
     }
     const el = (tag, className, textContent) => Object.assign(document.createElement(tag), { className, textContent });

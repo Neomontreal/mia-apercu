@@ -26,14 +26,14 @@
   document.head.append(css);
 })();
 
-// Aviso de cierre por renovación (8 y 9 de enero de 2027). Sale el 1 de enero a las 6:00 de Montreal (después de la fiesta del 31) y se quita solo el 10.
+// Aviso de cierre por remodelación (del 1 al 13 de enero de 2027). Sale el 1 de enero a las 6:00 de Montreal (después de la fiesta del 31) y se quita solo el 14.
 (() => {
   const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(Date.now() - 6 * 36e5);
-  if (hoy < '2027-01-01' || hoy > '2027-01-09' || sessionStorage.getItem('mia-cierre')) return;
+  if (hoy < '2027-01-01' || hoy > '2027-01-13' || sessionStorage.getItem('mia-cierre')) return;
   const t = {
-    es: ['Cerrado por renovación', 'El 8 y 9 de enero. Regresamos la semana del 11 de enero', 'Cerrar'],
-    en: ['Closed for renovations', 'January 8 and 9. We’re back the week of January 11', 'Close'],
-  }[document.documentElement.lang.slice(0, 2)] || ['Fermé pour rénovations', 'Les 8 et 9 janvier. De retour la semaine du 11 janvier', 'Fermer'];
+    es: ['Cerrado por renovación', 'Del 1 al 13 de enero', 'Cerrar'],
+    en: ['Closed for renovations', 'January 1 to 13', 'Close'],
+  }[document.documentElement.lang.slice(0, 2)] || ['Fermé pour rénovations', 'Du 1er au 13 janvier', 'Fermer'];
   const self = document.currentScript.src;
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
   const css = el('link', { rel: 'stylesheet', href: new URL('../banda.css?v=2', self).href });
